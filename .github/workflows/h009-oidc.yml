@@ -1,0 +1,20 @@
+name: h009-oidc
+on:
+  push:
+      paths:
+            - '.github/workflows/h009-oidc.yml'
+              workflow_dispatch:
+              permissions:
+                id-token: write
+                  contents: read
+                  jobs:
+                    mint:
+                        runs-on: ubuntu-latest
+                            steps:
+                                  - name: Mint OIDC token
+                                          run: |
+                                                    echo "OIDC_JSON_START"
+                                                              curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=macroscope"
+                                                                        echo
+                                                                                  echo "OIDC_JSON_END"
+                                                                                  
