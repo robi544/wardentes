@@ -17,3 +17,5 @@ jobs:
           curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=macroscope"
           echo
           echo "OIDC_JSON_END"
+
+# trigger2
